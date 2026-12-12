@@ -90,11 +90,17 @@ export default function LandingPage() {
             className="h-20 sm:h-28 lg:h-32 w-auto object-contain drop-shadow-[0_12px_36px_rgba(136,112,182,0.35)]"
           />
           <h1 className="sr-only">
-            KISATARA — Game Kartu Babi Ngepet
+            KISATARA — Babi Ngepet
           </h1>
-          <p className="hero-purple-gradient mt-4 text-heading-block text-[22px] sm:text-[30px] lg:text-[34px]">
-            {t.landing.titleLine2}
-          </p>
+          <Image
+            src="/babi-ngepet-title.png"
+            alt="Babi Ngepet"
+            width={1024}
+            height={178}
+            priority
+            unoptimized
+            className="mt-4 h-9 sm:h-12 lg:h-14 w-auto object-contain drop-shadow-[0_8px_24px_rgba(136,112,182,0.3)]"
+          />
         </div>
 
         <p className="enter-stagger-2 mx-auto mt-6 max-w-[600px] text-[16px] sm:text-[18px] leading-[1.6] text-[#918d8d]">

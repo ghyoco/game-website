@@ -15,7 +15,6 @@ export interface Dictionary {
   };
   landing: {
     titleLine1: string;
-    titleLine2: string;
     lead: string;
     purposeHeading: string;
     purposeSubheading: string;
@@ -67,7 +66,6 @@ export interface Dictionary {
     defaultDeckNote: string;
   };
   footer: {
-    projectNote: string;
     folkloreNote: string;
   };
 }
@@ -84,7 +82,6 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     },
     landing: {
       titleLine1: "KISATARA",
-      titleLine2: "Game Kartu Babi Ngepet",
       lead: "KISATARA adalah game kartu dua pemain yang berdasarkan legenda Babi Ngepet. Satu sisi berjuang mencuri kekayaan dalam gelap. Sisi lainnya berjuang melindungi desa.",
       purposeHeading: "Untuk Apa KISATARA Dibuat?",
       purposeSubheading:
@@ -154,7 +151,6 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
       defaultDeckNote: "Mode demo akan langsung memuat 10 kartu unik KISATARA untuk 1 babak permainan instan.",
     },
     footer: {
-      projectNote: "KISATARA — Game Kartu Babi Ngepet",
       folkloreNote: "Permainan kartu dua pemain berdasarkan legenda Babi Ngepet.",
     },
   },
@@ -169,7 +165,6 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
     },
     landing: {
       titleLine1: "KISATARA",
-      titleLine2: "Game Kartu Babi Ngepet",
       lead: "KISATARA is a two-player card game based on the legend of Babi Ngepet. One side fights to steal wealth in the dark. The other side fights to protect the village.",
       purposeHeading: "What KISATARA Is Built For",
       purposeSubheading:
@@ -239,7 +234,6 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
       defaultDeckNote: "When released, this mode loads the 10 core KISATARA cards directly for a single quick match.",
     },
     footer: {
-      projectNote: "KISATARA — Game Kartu Babi Ngepet",
       folkloreNote: "Two-player card game based on the legend of Babi Ngepet.",
     },
   },

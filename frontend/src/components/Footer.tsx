@@ -28,31 +28,34 @@ export function Footer() {
               className="h-8 w-auto object-contain"
             />
           </Link>
-          <p className="mt-2 text-[13px] text-[#918d8d]">
-            {t.footer.projectNote}
-          </p>
-          <p className="mt-1 text-[12px] text-[#58595b]">
+          <p className="mt-2.5 text-[13px] text-[#918d8d]">
             {t.footer.folkloreNote}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-6 text-[14px] text-[#918d8d]">
-          <Link href="/" className="hover:text-[#ffffff] transition-colors">
-            {t.nav.home}
-          </Link>
-          <Link href="/cards" className="hover:text-[#ffffff] transition-colors">
-            {t.nav.cards}
-          </Link>
-          <Link href="/story" className="hover:text-[#ffffff] transition-colors">
-            {t.nav.story}
-          </Link>
-          <Link href="/guide" className="hover:text-[#ffffff] transition-colors">
-            {t.nav.guide}
-          </Link>
-          <Link href="/demo" className="hover:text-[#a892c4] transition-colors">
-            {t.nav.demo}
-          </Link>
-        </div>
+        <a
+          href="https://www.instagram.com/kisatara.tcg/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @kisatara.tcg"
+          className="press-scale inline-flex items-center gap-2 rounded-full border border-[#272626] bg-[#111111] px-4 py-2 text-[14px] font-medium text-[#d1d3d4] hover:border-[#8870b6] hover:text-[#ffffff]"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4 text-[#a892c4]"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+          <span>@kisatara.tcg</span>
+        </a>
       </div>
     </footer>
   );

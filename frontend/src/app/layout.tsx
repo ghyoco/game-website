@@ -13,7 +13,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "KISATARA — Game Kartu Babi Ngepet",
+  title: "KISATARA",
   description:
     "KISATARA adalah game kartu dua pemain yang berdasarkan legenda Babi Ngepet. Jelajahi daftar kartu, cerita Babi Ngepet, buku aturan KISATARA, dan meja demo.",
 };
