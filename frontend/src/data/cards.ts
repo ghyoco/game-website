@@ -1,6 +1,16 @@
 export type Faction = "Babi Ngepet" | "Warga";
 export type CardType = "Kartu Karakter" | "Kartu Item";
 
+export interface CardSkill {
+  name: string;
+  damage: number;
+  energyCost: number;
+  description?: {
+    id: string;
+    en: string;
+  };
+}
+
 export interface GameCard {
   id: string;
   code: string;
@@ -16,7 +26,7 @@ export interface GameCard {
     id: string;
     en: string;
   };
-  skillName?: string;
+  skills?: CardSkill[];
   damage?: number;
   effect: {
     id: string;
@@ -40,11 +50,25 @@ export const CARDS_DATA: GameCard[] = [
     type: "Kartu Karakter",
     wujud: "Wujud 1",
     hp: 150,
-    skillName: "Ingin Kaya",
-    damage: 20,
+    passiveName: "Kemanusiaan",
+    passiveDesc: {
+      id: "Tidak bisa berubah menjadi Wujud 2 dan Wujud 3 tanpa Mbok Sumi dalam slot Cadangan.",
+      en: "Cannot transform into Wujud 2 or Wujud 3 without Mbok Sumi in the Reserve (Cadangan) slot.",
+    },
+    skills: [
+      {
+        name: "Ingin Kaya",
+        damage: 20,
+        energyCost: 1,
+        description: {
+          id: "Ambil 1 kartu dari draw pile.",
+          en: "Draw 1 card from your draw pile.",
+        },
+      },
+    ],
     effect: {
-      id: "Ingin Kaya (20 Damage): Ambil 1 kartu dari draw pile.",
-      en: "Ingin Kaya (20 Damage): Draw 1 card from your draw pile.",
+      id: "Pasif Kemanusiaan • Ingin Kaya (20 Damage): Ambil 1 kartu dari draw pile.",
+      en: "Passive Kemanusiaan • Ingin Kaya (20 Damage): Draw 1 card from your draw pile.",
     },
     lore: {
       id: "Pak Karta adalah seorang petani miskin yang mencari cara bagaimana cara mendapatkan kekayaan mudah.",
@@ -62,11 +86,20 @@ export const CARDS_DATA: GameCard[] = [
     type: "Kartu Karakter",
     wujud: "Wujud 2",
     hp: 200,
-    skillName: "Mencuri Kekayaan",
-    damage: 80,
+    skills: [
+      {
+        name: "Mencuri Kekayaan",
+        damage: 60,
+        energyCost: 1,
+        description: {
+          id: "Lempar koin. Jika hasilnya gambar, curi 1 Energi dari lawan.",
+          en: "Flip a coin. If tails, steal 1 Energy from the opponent.",
+        },
+      },
+    ],
     effect: {
-      id: "Mencuri Kekayaan (80 Damage): Lempar koin. Jika hasilnya gambar, curi 1 Energi dari lawan.",
-      en: "Mencuri Kekayaan (80 Damage): Flip a coin. If tails, steal 1 Energy from the opponent.",
+      id: "Mencuri Kekayaan (60 Damage): Lempar koin. Jika hasilnya gambar, curi 1 Energi dari lawan.",
+      en: "Mencuri Kekayaan (60 Damage): Flip a coin. If tails, steal 1 Energy from the opponent.",
     },
     lore: {
       id: "Babi Ngepet merupakan wujud Pak Karta di malam hari yang digunakan untuk mencuri kekayaan warga desa.",
@@ -84,11 +117,29 @@ export const CARDS_DATA: GameCard[] = [
     type: "Kartu Karakter",
     wujud: "Wujud 3",
     hp: 300,
-    skillName: "Hilang Kemanusiaan",
-    damage: 120,
+    skills: [
+      {
+        name: "Membabi Buta",
+        damage: 120,
+        energyCost: 2,
+        description: {
+          id: "Serangan ini juga memberikan 80 damage kepada diri sendiri.",
+          en: "This attack also deals 80 damage to itself.",
+        },
+      },
+      {
+        name: "Mencuri Kekayaan",
+        damage: 40,
+        energyCost: 1,
+        description: {
+          id: "Lempar koin. Jika hasilnya gambar, curi 1 Energi dari lawan.",
+          en: "Flip a coin. If tails, steal 1 Energy from the opponent.",
+        },
+      },
+    ],
     effect: {
-      id: "Hilang Kemanusiaan (120 Damage): Serangan ini juga memberikan 30 damage kepada diri sendiri.",
-      en: "Hilang Kemanusiaan (120 Damage): This attack also deals 30 damage to itself.",
+      id: "Membabi Buta (120 Damage, 80 damage ke diri sendiri) • Mencuri Kekayaan (40 Damage, curi 1 Energi).",
+      en: "Membabi Buta (120 Damage, 80 self-damage) • Mencuri Kekayaan (40 Damage, steal 1 Energy).",
     },
     lore: {
       id: "Wujud Babi Ngepet yang sudah meninggalkan seluruh kemanusiaannya.",
@@ -108,12 +159,12 @@ export const CARDS_DATA: GameCard[] = [
     hp: 50,
     passiveName: "Mendukung",
     passiveDesc: {
-      id: "Selama Mbok Sumi ada di Cadangan, Pak Karta dapat berubah wujud menjadi apa pun.",
-      en: "While Mbok Sumi is in the Reserve (Cadangan), Pak Karta can transform into any form.",
+      id: "Menyembuhkan Babi Ngepet sebanyak 30 HP setiap giliran. Efek ini tidak dapat ditumpuk.",
+      en: "Heals Babi Ngepet for 30 HP every turn. This effect does not stack.",
     },
     effect: {
-      id: "Pasif — Mendukung: Selama Mbok Sumi ada di Cadangan, Pak Karta dapat berubah wujud menjadi apa pun.",
-      en: "Passive — Mendukung: While Mbok Sumi is in the Reserve (Cadangan), Pak Karta can transform into any form.",
+      id: "Pasif — Mendukung: Menyembuhkan Babi Ngepet sebanyak 30 HP setiap giliran. Efek ini tidak dapat ditumpuk.",
+      en: "Passive — Mendukung: Heals Babi Ngepet for 30 HP every turn. This effect does not stack.",
     },
     lore: {
       id: "Mbok Sumi adalah istri dari Pak Karta yang ditugaskan untuk menjaga lilin yang digunakan untuk perubahan wujud Pak Karta.",
@@ -130,7 +181,7 @@ export const CARDS_DATA: GameCard[] = [
     faction: "Babi Ngepet",
     type: "Kartu Item",
     effect: {
-      id: "Serangan Babi Ngepet selanjutnya pasti mencuri energi",
+      id: "Serangan Babi Ngepet selanjutnya pasti mencuri energi.",
       en: "Babi Ngepet's next attack is guaranteed to steal energy.",
     },
     lore: {
@@ -148,12 +199,17 @@ export const CARDS_DATA: GameCard[] = [
     faction: "Warga",
     type: "Kartu Karakter",
     wujud: "Wujud 1",
-    hp: 150,
-    skillName: "Serang Balik",
-    damage: 30,
+    hp: 200,
+    skills: [
+      {
+        name: "Pukul",
+        damage: 20,
+        energyCost: 1,
+      },
+    ],
     effect: {
-      id: "Serang Balik (30 Damage).",
-      en: "Serang Balik (30 Damage).",
+      id: "Pukul (20 Damage).",
+      en: "Pukul (20 Damage).",
     },
     lore: {
       id: "Warga desa hidup sederhana dalam kebersamaan. Bagi mereka, hari esok hanyalah tentang melanjutkan hidup seperti biasa.",
@@ -170,12 +226,26 @@ export const CARDS_DATA: GameCard[] = [
     faction: "Warga",
     type: "Kartu Karakter",
     wujud: "Wujud 2",
-    hp: 200,
-    skillName: "Obor Api",
-    damage: 45,
+    hp: 220,
+    passiveName: "Menyelidiki",
+    passiveDesc: {
+      id: "Menyembuhkan darah sebanyak 20 HP setiap giliran.",
+      en: "Heals 20 HP every turn.",
+    },
+    skills: [
+      {
+        name: "Obor Api",
+        damage: 45,
+        energyCost: 1,
+        description: {
+          id: "Dapatkan 1 energi.",
+          en: "Gain 1 energy.",
+        },
+      },
+    ],
     effect: {
-      id: "Obor Api (45 Damage): Dapatkan 1 energi.",
-      en: "Obor Api (45 Damage): Gain 1 energy.",
+      id: "Pasif Menyelidiki (+20 HP/giliran) • Obor Api (45 Damage): Dapatkan 1 energi.",
+      en: "Passive Menyelidiki (+20 HP/turn) • Obor Api (45 Damage): Gain 1 energy.",
     },
     lore: {
       id: "Warga desa merasakan pencurian sedang terjadi di desa mereka, obor-obor api mulai menyala di malam hari.",
@@ -192,17 +262,26 @@ export const CARDS_DATA: GameCard[] = [
     faction: "Warga",
     type: "Kartu Karakter",
     wujud: "Wujud 3",
-    hp: 220,
-    passiveName: "Amarah",
-    passiveDesc: {
-      id: "Menyembuhkan darah sebanyak 20 HP setiap giliran.",
-      en: "Heals 20 HP every turn.",
-    },
-    skillName: "Balas Dendam",
-    damage: 75,
+    hp: 240,
+    skills: [
+      {
+        name: "Balas Dendam",
+        damage: 60,
+        energyCost: 2,
+        description: {
+          id: "Damage serangan ini bertambah 30 ketika lawan berhasil mencuri energi di giliran ini.",
+          en: "This attack deals +30 damage when the opponent successfully stole energy on this turn.",
+        },
+      },
+      {
+        name: "Serang Balik",
+        damage: 30,
+        energyCost: 1,
+      },
+    ],
     effect: {
-      id: "Balas Dendam (75 Damage): Serangan ini juga memberikan 20 damage kepada Mbok Sumi di Cadangan lawan.",
-      en: "Balas Dendam (75 Damage): This attack also deals 20 damage to Mbok Sumi in the opponent's Reserve (Cadangan).",
+      id: "Balas Dendam (60 Damage, +30 jika lawan mencuri energi) • Serang Balik (30 Damage).",
+      en: "Balas Dendam (60 Damage, +30 if opponent stole energy) • Serang Balik (30 Damage).",
     },
     lore: {
       id: "Warga desa telah menemukan pelaku pencurian di desa mereka dan siap untuk menyerang pelaku tersebut.",
@@ -218,14 +297,14 @@ export const CARDS_DATA: GameCard[] = [
     elementIcon: "/cards/Fire%20Element.svg",
     faction: "Warga",
     type: "Kartu Item",
-    damage: 40,
+    damage: 30,
     effect: {
-      id: "Menyerang Mbok Sumi yang berada dalam Cadangan lawan sebanyak 40 damage.",
-      en: "Attacks Mbok Sumi in the opponent's Reserve (Cadangan) for 40 damage.",
+      id: "Menyerang Mbok Sumi yang berada dalam Cadangan lawan sebanyak 30 damage.",
+      en: "Attacks Mbok Sumi in the opponent's Reserve (Cadangan) for 30 damage.",
     },
     lore: {
-      id: "Wujud Babi Ngepet yang sudah meninggalkan seluruh kemanusiaannya.",
-      en: "Wujud Babi Ngepet yang sudah meninggalkan seluruh kemanusiaannya.",
+      id: "Kucing liar yang tidak sengaja menyenggol lilin Mbok Sumi.",
+      en: "Kucing liar yang tidak sengaja menyenggol lilin Mbok Sumi.",
     },
     roleTag: "Kartu Item • Sisi Warga",
   },
@@ -239,7 +318,7 @@ export const CARDS_DATA: GameCard[] = [
     type: "Kartu Item",
     damage: 50,
     effect: {
-      id: "Menaikkan serangan Warga berikutnya sebanyak 50 damage. Kartu ini hanya dapat digunakan ketika Babi Ngepet berada didalam slot aktif lawan.",
+      id: "Menaikkan serangan Warga berikutnya sebanyak 50 damage. Kartu ini hanya dapat digunakan ketika Babi Ngepet berada di dalam slot aktif lawan.",
       en: "Increases the next Warga attack by 50 damage. Can only be used when Babi Ngepet is in the opponent's Active slot.",
     },
     lore: {

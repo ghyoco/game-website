@@ -5,6 +5,16 @@ import Image from "next/image";
 import type { GameCard } from "@/data/cards";
 import { useLanguage } from "./LanguageContext";
 
+function formatCardDamage(card: GameCard): string {
+  if (card.skills && card.skills.length > 0) {
+    return `${card.skills.map((s) => s.damage).join(" / ")} DMG`;
+  }
+  if (card.damage !== undefined) {
+    return `${card.damage} DMG`;
+  }
+  return card.passiveName ? "Pasif" : "Item";
+}
+
 let supportsDisplayTransition: boolean | undefined;
 
 function canTransitionDisplay(): boolean {
@@ -116,7 +126,7 @@ export function CardZoomDialog({
       closedby="any"
       aria-labelledby="zoom-card-title"
       onClose={onClose}
-      className="obsidian-panel m-auto w-[94vw] max-w-[880px] rounded-[18px] p-0 text-[#edecee] shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_44px_rgba(136,112,182,0.24)]"
+      className="obsidian-panel m-auto max-h-[90vh] w-[94vw] max-w-[880px] overflow-y-auto rounded-[18px] p-0 text-[#edecee] shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_44px_rgba(136,112,182,0.24)]"
     >
       {card ? (
         <div className="p-6 sm:p-8">
@@ -194,7 +204,7 @@ export function CardZoomDialog({
                     {t.cardsPage.dmgLabel}
                   </span>
                   <span className="mt-1 block text-[16px] font-semibold text-[#c8b4cb] tabular-nums">
-                    {card.damage !== undefined ? `${card.damage} DMG` : card.passiveName ? "Pasif" : "Item"}
+                    {formatCardDamage(card)}
                   </span>
                 </div>
                 <div className="rounded-[10px] border border-[#272626] bg-[#141716] p-3">
@@ -228,11 +238,49 @@ export function CardZoomDialog({
                 </div>
               ) : null}
 
-              {/* Effect Block (shown for cards with an attack skill or Item effect) */}
-              {!card.passiveName || card.skillName ? (
+              {/* Skills or Item Effect Block */}
+              {card.skills && card.skills.length > 0 ? (
+                <div className="space-y-3">
+                  {card.skills.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="rounded-[10px] border border-[#33284d] bg-[#191919] p-4 shadow-[inset_0_1px_0_0_rgba(168,146,196,0.14)]"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[12px] font-semibold text-[#c8b4cb]">
+                          {t.cardsPage.skillLabel}: {skill.name}
+                        </span>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <div className="flex items-center gap-1">
+                            {Array.from({ length: skill.energyCost }).map((_, i) => (
+                              <Image
+                                key={i}
+                                src={card.elementIcon}
+                                alt=""
+                                width={16}
+                                height={16}
+                                unoptimized
+                                className="h-4 w-4 object-contain"
+                              />
+                            ))}
+                          </div>
+                          <span className="text-[14px] font-semibold text-[#ffffff] tabular-nums">
+                            {skill.damage} DMG
+                          </span>
+                        </div>
+                      </div>
+                      {skill.description ? (
+                        <p className="mt-1.5 text-[14px] leading-[1.55] text-[#edecee]">
+                          {skill.description[locale]}
+                        </p>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              ) : !card.passiveName ? (
                 <div className="rounded-[10px] border border-[#33284d] bg-[#191919] p-4 shadow-[inset_0_1px_0_0_rgba(168,146,196,0.14)]">
                   <span className="text-[12px] font-semibold text-[#c8b4cb]">
-                    {card.skillName ? `${t.cardsPage.skillLabel}: ${card.skillName}` : t.cardsPage.effectLabel}
+                    {t.cardsPage.effectLabel}
                   </span>
                   <p className="mt-1.5 text-[14px] leading-[1.55] text-[#edecee]">
                     {card.effect[locale]}

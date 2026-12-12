@@ -41,7 +41,7 @@ export default function GuidePage() {
 
           <div className="mt-8">
             <a
-              href="/KISATARA_Buku_Aturan_ID-2.pdf"
+              href="/KISATARA_Buku_Aturan_ID.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="press-scale inline-flex items-center gap-2.5 rounded-full bg-[#ffffff] px-7 py-3.5 text-[15px] font-semibold text-[#000000] shadow-[0_8px_28px_rgba(255,255,255,0.2)] hover:opacity-90"
