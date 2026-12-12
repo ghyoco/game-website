@@ -5,28 +5,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KISATARA</title>
   <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
     html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
     body { background: #161021; color: #f2eafa; font: 16px system-ui, sans-serif; }
-    #unity-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    #game-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #161021;
+    }
+
+    #game-area {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #unity-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      background: #161021;
+    }
+
     #loading {
       position: absolute; inset: 0; display: grid; place-content: center;
       gap: 12px; padding: 24px; text-align: center; pointer-events: none;
     }
     #loading[hidden], #progress[hidden] { display: none; }
     #progress { width: min(240px, 65vw); margin-inline: auto; accent-color: #bc93e3; }
+
+    #toolbar {
+      flex: 0 0 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 16px;
+      background: #151021;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    #toolbar-title {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #cdbb9a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #game-fullscreen {
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.8);
+      background: linear-gradient(#3a2f4c, #241c32);
+      color: #f5df9b;
+      font: 600 13px/1 "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0.06em;
+      padding: 9px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #game-fullscreen:hover {
+      background: linear-gradient(#4b3d63, #2f2542);
+    }
+
+    #game-fullscreen:focus-visible {
+      outline: 2px solid #f5df9b;
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
-  <canvas id="unity-canvas" width="960" height="600" tabindex="0" aria-label="KISATARA"></canvas>
-  <div id="loading">
-    <span id="status" role="status">Memuat KISATARA…</span>
-    <progress id="progress" value="0" max="1" aria-label="Progres memuat KISATARA"></progress>
+  <div id="game-shell">
+    <div id="game-area">
+      <canvas id="unity-canvas" width="960" height="600" tabindex="0" aria-label="KISATARA"></canvas>
+      <div id="loading">
+        <span id="status" role="status">Memuat KISATARA…</span>
+        <progress id="progress" value="0" max="1" aria-label="Progres memuat KISATARA"></progress>
+      </div>
+    </div>
+    <div id="toolbar">
+      <span id="toolbar-title">KISATARA</span>
+      <button id="game-fullscreen" type="button" title="Toggle fullscreen">Fullscreen</button>
+    </div>
   </div>
   <script>
     const canvas = document.getElementById("unity-canvas");
     const loading = document.getElementById("loading");
     const status = document.getElementById("status");
     const progress = document.getElementById("progress");
+    const gameShell = document.getElementById("game-shell");
+    const fullscreenButton = document.getElementById("game-fullscreen");
 
     function showError(message) {
       loading.hidden = false;
@@ -35,13 +115,13 @@
     }
 
     const loader = document.createElement("script");
-    loader.src = "Build/Kisatara-WebGL-Release.loader.js";
+    loader.src = "Build/Kisatara-WebGL-Updated.loader.js";
     loader.onerror = () => showError("File game gagal dimuat. Muat ulang halaman untuk mencoba lagi.");
     loader.onload = () => {
       createUnityInstance(canvas, {
-        dataUrl: "Build/Kisatara-WebGL-Release.data",
-        frameworkUrl: "Build/Kisatara-WebGL-Release.framework.js",
-        codeUrl: "Build/Kisatara-WebGL-Release.wasm",
+        dataUrl: "Build/Kisatara-WebGL-Updated.data",
+        frameworkUrl: "Build/Kisatara-WebGL-Updated.framework.js",
+        codeUrl: "Build/Kisatara-WebGL-Updated.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "tcg battle",
@@ -59,6 +139,39 @@
         });
     };
     document.body.appendChild(loader);
+
+    function isFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function updateFullscreenButton() {
+      fullscreenButton.textContent = isFullscreen() ? "Exit Fullscreen" : "Fullscreen";
+    }
+
+    function handleFullscreenPromise(result) {
+      if (result && typeof result.catch === "function") {
+        result.catch(error => console.warn("Fullscreen toggle failed:", error));
+      }
+    }
+
+    function toggleFullscreen() {
+      if (isFullscreen()) {
+        if (document.exitFullscreen) handleFullscreenPromise(document.exitFullscreen());
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        return;
+      }
+      if (gameShell.requestFullscreen) handleFullscreenPromise(gameShell.requestFullscreen());
+      else if (gameShell.webkitRequestFullscreen) gameShell.webkitRequestFullscreen();
+    }
+
+    if (!gameShell.requestFullscreen && !gameShell.webkitRequestFullscreen) {
+      fullscreenButton.hidden = true;
+    } else {
+      fullscreenButton.addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", updateFullscreenButton);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+      updateFullscreenButton();
+    }
   </script>
 </body>
 </html>
