@@ -39,7 +39,7 @@ export default function GuidePage() {
             {t.guidePage.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-3.5">
+          <div className="mt-8">
             <a
               href="/KISATARA_Buku_Aturan_ID.pdf"
               target="_blank"
@@ -47,12 +47,6 @@ export default function GuidePage() {
               className="press-scale inline-flex items-center gap-2.5 rounded-full bg-[#ffffff] px-7 py-3.5 text-[15px] font-semibold text-[#000000] shadow-[0_8px_28px_rgba(255,255,255,0.2)] hover:opacity-90"
             >
               <span>{t.guidePage.openPdfCta}</span>
-            </a>
-            <a
-              href="#video-tutorial"
-              className="press-scale inline-flex items-center gap-2.5 rounded-full border border-[#8870b6] bg-[#261f37]/50 px-7 py-3.5 text-[15px] font-semibold text-[#edecee] hover:bg-[#5c478a]/40 hover:text-[#ffffff]"
-            >
-              <span>{t.guidePage.openVideoCta}</span>
             </a>
           </div>
         </div>
