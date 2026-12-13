@@ -52,6 +52,9 @@ export interface Dictionary {
     subtitle: string;
     openPdfCta: string;
     openVideoCta: string;
+    videoSectionTitle: string;
+    videoSectionDesc: string;
+    videoOpenTab: string;
   };
   demoPage: {
     title: string;
@@ -132,6 +135,10 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
         "KISATARA adalah game kartu dua pemain yang berdasarkan legenda Babi Ngepet. Satu sisi berjuang mencuri kekayaan dalam gelap. Sisi lainnya berjuang melindungi desa.",
       openPdfCta: "Buka Buku Aturan KISATARA (PDF)",
       openVideoCta: "Buka Video Tutorial",
+      videoSectionTitle: "Video Tutorial Pertarungan",
+      videoSectionDesc:
+        "Pelajari alur permainan, zona arena, dan cara menyerang KISATARA dalam video panduan singkat ini.",
+      videoOpenTab: "Buka di Tab Baru",
     },
     demoPage: {
       title: "Demo Permainan Web (1 Pertandingan)",
@@ -215,6 +222,10 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
         "KISATARA is a two-player card game based on the legend of Babi Ngepet. One side fights to steal wealth in the dark. The other side fights to protect the village.",
       openPdfCta: "Open KISATARA Rulebook (PDF)",
       openVideoCta: "Open Video Tutorial",
+      videoSectionTitle: "Battle Tutorial Video",
+      videoSectionDesc:
+        "Learn the turn flow, arena zones, and how to attack in KISATARA in this short walkthrough.",
+      videoOpenTab: "Open in New Tab",
     },
     demoPage: {
       title: "In-Browser Demo Game (1-Game Match)",
