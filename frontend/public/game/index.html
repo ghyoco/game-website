@@ -115,13 +115,13 @@
     }
 
     const loader = document.createElement("script");
-    loader.src = "Build/Kisatara-WebGL-Updated.loader.js";
+    loader.src = "Build/Kisatara-WebGL.loader.js";
     loader.onerror = () => showError("File game gagal dimuat. Muat ulang halaman untuk mencoba lagi.");
     loader.onload = () => {
       createUnityInstance(canvas, {
-        dataUrl: "Build/Kisatara-WebGL-Updated.data",
-        frameworkUrl: "Build/Kisatara-WebGL-Updated.framework.js",
-        codeUrl: "Build/Kisatara-WebGL-Updated.wasm",
+        dataUrl: "Build/Kisatara-WebGL.data",
+        frameworkUrl: "Build/Kisatara-WebGL.framework.js",
+        codeUrl: "Build/Kisatara-WebGL.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "tcg battle",
