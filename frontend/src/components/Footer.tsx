@@ -18,17 +18,31 @@ export function Footer() {
     <footer className="mt-24 border-t border-[#272626] bg-[#000000] py-12">
       <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center">
         <div>
-          <Link href="/" className="press-scale inline-block">
-            <Image
-              src="/logo.svg"
-              alt="KISATARA Logo"
-              width={130}
-              height={48}
-              unoptimized
-              className="h-8 w-auto object-contain"
+          <div className="flex flex-wrap items-end gap-4">
+            <Link href="/" className="press-scale inline-flex">
+              <Image
+                src="/logo.svg"
+                alt="KISATARA Logo"
+                width={130}
+                height={48}
+                unoptimized
+                className="h-8 w-auto object-contain"
+              />
+            </Link>
+            <span
+              aria-hidden="true"
+              className="mb-0.5 h-7 w-px bg-[#272626]"
             />
-          </Link>
-          <p className="mt-2.5 text-[13px] text-[#918d8d]">
+            <Image
+              src="/dkv-untar-logo.png"
+              alt="DKV UNTAR"
+              width={393}
+              height={299}
+              unoptimized
+              className="h-11 w-auto object-contain"
+            />
+          </div>
+          <p className="mt-3 text-[13px] text-[#918d8d]">
             {t.footer.folkloreNote}
           </p>
         </div>
